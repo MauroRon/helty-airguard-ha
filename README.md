@@ -12,6 +12,6 @@ Dopo la sostituzione dei filtri, premi **Azzera contatore filtri** tra le entit�
 
 **HACS** — Aggiungi [MauroRon/helty-airguard-ha](https://github.com/MauroRon/helty-airguard-ha) in **Repository personalizzati**, categoria **Integrazione**. Installa **Helty Air Guard** e riavvia Home Assistant.
 
-In Home Assistant apri **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Helty Air Guard**. Inserisci l'IP o il nome host dell'unità già collegata alla rete e conferma la porta TCP, normalmente **5001**. La configurazione verifica nome e stato con comandi di sola lettura. Ripeti per ogni unità. Ogni voce è identificata dall'indirizzo e dalla porta. Se l'indirizzo cambia, configura di nuovo l'unità. Il polling avviene ogni 30 secondi e dopo i comandi.
+In Home Assistant apri **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Helty Air Guard**. Inserisci l'IP o il nome host dell'unità già collegata alla rete e conferma la porta TCP, normalmente **5001**. La configurazione verifica nome e stato con comandi di sola lettura. Ripeti per ogni unità. Ogni voce è identificata dall'indirizzo e dalla porta. Se l'indirizzo cambia, configura di nuovo l'unità. La modalità di ventilazione si aggiorna appena il pannello conferma il comando. Il polling periodico verifica lo stato ogni 30 secondi.
 
 Consulta [l'analisi dell'APK](ANALISI.md) per il dettaglio del protocollo e i limiti delle verifiche. La struttura di pubblicazione segue la [documentazione HACS](https://www.hacs.xyz/docs/publish/integration/).

@@ -1,7 +1,8 @@
 """Home Assistant integration for Air Guard panels."""
 
-from datetime import timedelta
 import logging
+from dataclasses import replace
+from datetime import timedelta
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
@@ -39,7 +40,8 @@ class AirGuardCoordinator(DataUpdateCoordinator[PanelState]):
             await self.client.set_mode(mode)
         except (OSError, TimeoutError, ProtocolError) as err:
             raise HomeAssistantError("Comando di ventilazione non confermato") from err
-        await self.async_request_refresh()
+        # The panel acknowledged the mode. Publish it before the next sensor poll.
+        self.async_set_updated_data(replace(self.data, mode=mode))
 
     async def _async_update_data(self) -> PanelState:
         try:
