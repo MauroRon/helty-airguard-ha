@@ -6,13 +6,14 @@ import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .protocol import AirGuardClient, PanelState, ProtocolError
 
 DOMAIN = "helty_airguard"
-PLATFORMS = [Platform.BUTTON, Platform.FAN, Platform.SENSOR]
+PLATFORMS = [Platform.BUTTON, Platform.FAN, Platform.SELECT, Platform.SENSOR, Platform.SWITCH]
 
 
 class AirGuardCoordinator(DataUpdateCoordinator[PanelState]):
@@ -32,6 +33,13 @@ class AirGuardCoordinator(DataUpdateCoordinator[PanelState]):
             manufacturer="Helty",
             name=entry.title,
         )
+
+    async def async_set_mode(self, mode: int) -> None:
+        try:
+            await self.client.set_mode(mode)
+        except (OSError, TimeoutError, ProtocolError) as err:
+            raise HomeAssistantError("Comando di ventilazione non confermato") from err
+        await self.async_request_refresh()
 
     async def _async_update_data(self) -> PanelState:
         try:

@@ -6,8 +6,6 @@ from homeassistant.components.fan import FanEntity, FanEntityFeature
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .protocol import ProtocolError
-
 PRESETS = {"boost": 5, "night": 6, "free_cooling": 7}
 
 
@@ -55,13 +53,9 @@ class AirGuardFan(CoordinatorEntity, FanEntity):
         super()._handle_coordinator_update()
 
     async def _set_mode(self, mode):
-        try:
-            await self.coordinator.client.set_mode(mode)
-        except (OSError, TimeoutError, ProtocolError) as err:
-            raise HomeAssistantError("Comando di ventilazione non confermato") from err
+        await self.coordinator.async_set_mode(mode)
         if mode:
             self._last_mode = mode
-        await self.coordinator.async_request_refresh()
 
     async def async_turn_on(self, percentage=None, preset_mode=None, **kwargs):
         if preset_mode is not None:

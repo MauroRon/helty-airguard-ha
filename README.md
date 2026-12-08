@@ -1,6 +1,8 @@
 # Helty Air Guard per Home Assistant
 
-Integrazione locale per le VMC Helty con pannello Wi-Fi compatibile con **Air Guard**. Espone una ventola con accensione, spegnimento, quattro velocità e le modalità boost, notte e raffrescamento libero. Legge temperatura interna ed esterna, umidità, CO₂ e VOC. Abilita le entità CO₂ e VOC dalle impostazioni delle entità solo sulle unità dotate dei relativi sensori. Per CO₂ il valore zero è trattato come lettura assente. Per VOC zero rimane un valore valido.
+Integrazione locale per le VMC Helty con pannello Wi-Fi compatibile con **Air Guard**. Nella scheda del dispositivo, **Velocità e modalità** permette di scegliere spegnimento, quattro velocità, iperventilazione, modalità notte e free cooling. La scheda include anche gli interruttori **Sensori** e **LED pannello** e le letture di temperatura e umidità. CO₂ e VOC si possono attivare dalle impostazioni delle entità sulle unità che li supportano. Nelle nuove configurazioni sono attivi se il pannello fornisce già una lettura CO₂ valida. Per CO₂ il valore zero è trattato come lettura assente. Per VOC zero rimane un valore valido.
+
+Per cambiare il nome del dispositivo visualizzato in Home Assistant usa la modifica del dispositivo. Per cambiare il nome memorizzato sul pannello o impostare il Wi-Fi del pannello usa Air Guard.
 
 Dopo la sostituzione dei filtri, premi **Azzera contatore filtri** tra le entità di configurazione della VMC. Il pulsante invia il comando al pannello e segnala un errore se il reset non viene confermato.
 

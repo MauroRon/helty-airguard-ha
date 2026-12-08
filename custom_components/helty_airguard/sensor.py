@@ -35,7 +35,13 @@ class AirGuardSensor(CoordinatorEntity, SensorEntity):
             device_class=device_class,
             native_unit_of_measurement=unit,
             state_class=SensorStateClass.MEASUREMENT,
-            entity_registry_enabled_default=key not in {"co2", "voc"},
+            entity_registry_enabled_default=(
+                key not in {"co2", "voc"}
+                or (
+                    coordinator.data.readings is not None
+                    and coordinator.data.readings.co2 is not None
+                )
+            ),
         )
         self._attr_unique_id = f"{entry_id}_{key}"
         self._attr_device_info = coordinator.device_info

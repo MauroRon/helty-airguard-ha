@@ -3,28 +3,73 @@
     "step": {
       "user": {
         "title": "Configura la VMC Helty",
-        "data": {"host": "Indirizzo IP o nome host", "port": "Porta TCP"}
+        "data": {
+          "host": "Indirizzo IP o nome host",
+          "port": "Porta TCP"
+        }
       }
     },
     "error": {
       "cannot_connect": "Nessuna risposta valida dal pannello Air Guard.",
       "invalid_host": "Inserisci l'indirizzo della VMC."
     },
-    "abort": {"already_configured": "Questo indirizzo è già configurato."}
+    "abort": {
+      "already_configured": "Questo indirizzo è già configurato."
+    }
   },
   "exceptions": {
-    "filter_reset_failed": {"message": "La VMC non ha confermato il reset del contatore filtri."}
+    "filter_reset_failed": {
+      "message": "La VMC non ha confermato il reset del contatore filtri."
+    },
+    "setting_failed": {
+      "message": "La VMC non ha confermato il comando."
+    }
   },
   "entity": {
     "button": {
-      "reset_filter": {"name": "Azzera contatore filtri"}
+      "reset_filter": {
+        "name": "Azzera contatore filtri"
+      }
     },
     "sensor": {
-      "indoor_temperature": {"name": "Temperatura interna"},
-      "outdoor_temperature": {"name": "Temperatura esterna"},
-      "humidity": {"name": "Umidità interna"},
-      "co2": {"name": "CO₂"},
-      "voc": {"name": "VOC"}
+      "indoor_temperature": {
+        "name": "Temperatura interna"
+      },
+      "outdoor_temperature": {
+        "name": "Temperatura esterna"
+      },
+      "humidity": {
+        "name": "Umidità interna"
+      },
+      "co2": {
+        "name": "CO₂"
+      },
+      "voc": {
+        "name": "VOC"
+      }
+    },
+    "select": {
+      "ventilation_mode": {
+        "name": "Velocità e modalità",
+        "state": {
+          "off": "Spenta",
+          "speed_1": "Velocità 1",
+          "speed_2": "Velocità 2",
+          "speed_3": "Velocità 3",
+          "speed_4": "Velocità 4",
+          "boost": "Iperventilazione",
+          "night": "Modalità notte",
+          "free_cooling": "Free cooling"
+        }
+      }
+    },
+    "switch": {
+      "sensors_enabled": {
+        "name": "Sensori"
+      },
+      "panel_led": {
+        "name": "LED pannello"
+      }
     }
   }
 }

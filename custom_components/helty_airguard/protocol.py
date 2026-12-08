@@ -23,6 +23,8 @@ class Readings:
 class PanelState:
     mode: int
     readings: Readings | None
+    sensors_enabled: bool
+    panel_led: bool
 
 
 def parse_fields(reply: str, *headers: str) -> list[int]:
@@ -87,12 +89,18 @@ class AirGuardClient:
                     fields[3] if fields[3] > 0 else None,
                     fields[10] if fields[10] >= 0 else None,
                 )
-            return PanelState(status[0], readings)
+            return PanelState(status[0], readings, status[3] == 0, status[1] != 0)
 
     async def set_mode(self, mode: int) -> None:
         if mode not in range(8):
             raise ValueError("Invalid ventilation mode")
         await self._write_command(f"VMWH000000{mode}")
+
+    async def set_sensors(self, enabled: bool) -> None:
+        await self._write_command("VMWH0300000" if enabled else "VMWH0300002")
+
+    async def set_panel_led(self, enabled: bool) -> None:
+        await self._write_command("VMWH0100010" if enabled else "VMWH0100000")
 
     async def reset_filter(self) -> None:
         """Reset the panel's filter maintenance counter."""
