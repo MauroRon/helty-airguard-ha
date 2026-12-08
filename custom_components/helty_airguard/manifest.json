@@ -1,0 +1,11 @@
+{
+  "domain": "helty_airguard",
+  "name": "Helty Air Guard",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/MauroRon/helty-airguard-ha#readme",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/MauroRon/helty-airguard-ha/issues",
+  "version": "0.1.1"
+}
