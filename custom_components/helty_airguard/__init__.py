@@ -1,0 +1,52 @@
+"""Home Assistant integration for Air Guard panels."""
+
+from datetime import timedelta
+import logging
+
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_HOST, CONF_PORT, Platform
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+
+from .protocol import AirGuardClient, PanelState, ProtocolError
+
+DOMAIN = "helty_airguard"
+PLATFORMS = [Platform.BUTTON, Platform.FAN, Platform.SENSOR]
+
+
+class AirGuardCoordinator(DataUpdateCoordinator[PanelState]):
+    """Share a panel snapshot across entities."""
+
+    def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
+        super().__init__(
+            hass,
+            logging.getLogger(__name__),
+            config_entry=entry,
+            name=DOMAIN,
+            update_interval=timedelta(seconds=30),
+        )
+        self.client = AirGuardClient(entry.data[CONF_HOST], entry.data[CONF_PORT])
+        self.device_info = DeviceInfo(
+            identifiers={(DOMAIN, entry.entry_id)},
+            manufacturer="Helty",
+            name=entry.title,
+        )
+
+    async def _async_update_data(self) -> PanelState:
+        try:
+            return await self.client.get_state()
+        except (OSError, TimeoutError, ProtocolError) as err:
+            raise UpdateFailed(str(err)) from err
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    coordinator = AirGuardCoordinator(hass, entry)
+    await coordinator.async_config_entry_first_refresh()
+    entry.runtime_data = coordinator
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    return True
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)

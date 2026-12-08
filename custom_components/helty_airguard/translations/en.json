@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up the Helty ventilation unit",
+        "data": {"host": "IP address or hostname", "port": "TCP port"}
+      }
+    },
+    "error": {
+      "cannot_connect": "No valid response from the Air Guard panel.",
+      "invalid_host": "Enter the address of the ventilation unit."
+    },
+    "abort": {"already_configured": "This address is already configured."}
+  },
+  "exceptions": {
+    "filter_reset_failed": {"message": "The ventilation unit did not confirm the filter counter reset."}
+  },
+  "entity": {
+    "button": {
+      "reset_filter": {"name": "Reset filter counter"}
+    },
+    "sensor": {
+      "indoor_temperature": {"name": "Indoor temperature"},
+      "outdoor_temperature": {"name": "Outdoor temperature"},
+      "humidity": {"name": "Indoor humidity"},
+      "co2": {"name": "CO₂"},
+      "voc": {"name": "VOC"}
+    }
+  }
+}

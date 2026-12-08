@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configura la VMC Helty",
+        "data": {"host": "Indirizzo IP o nome host", "port": "Porta TCP"}
+      }
+    },
+    "error": {
+      "cannot_connect": "Nessuna risposta valida dal pannello Air Guard.",
+      "invalid_host": "Inserisci l'indirizzo della VMC."
+    },
+    "abort": {"already_configured": "Questo indirizzo è già configurato."}
+  },
+  "exceptions": {
+    "filter_reset_failed": {"message": "La VMC non ha confermato il reset del contatore filtri."}
+  },
+  "entity": {
+    "button": {
+      "reset_filter": {"name": "Azzera contatore filtri"}
+    },
+    "sensor": {
+      "indoor_temperature": {"name": "Temperatura interna"},
+      "outdoor_temperature": {"name": "Temperatura esterna"},
+      "humidity": {"name": "Umidità interna"},
+      "co2": {"name": "CO₂"},
+      "voc": {"name": "VOC"}
+    }
+  }
+}
